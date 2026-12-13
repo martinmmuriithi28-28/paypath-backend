@@ -16,3 +16,11 @@ class Person:
         if not value or not value.strip():
             raise ValueError("Name cannot be empty.")
         self._name = value.strip()
+
+    def to_dict(self):
+    
+        return {"id": self.id, "name": self.name, "phone": self.phone}
+
+    def __str__(self):
+        # What print(person) shows
+        return f"{self.name} ({self.phone})"
