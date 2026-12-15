@@ -5,6 +5,7 @@ from models.lender import Lender
 from models.loan import Loan
 from models.payment import Payment
 from tracker import Tracker
+from logger import log_error
 
 DB_FILE = "db.json"
 
