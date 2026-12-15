@@ -31,3 +31,16 @@ class Loan:
         self.payments.append(payment)
         self._balance -= amount
         return payment
+    
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "borrower_id": self.borrower.id,
+            "lender_id": self.lender.id,
+            "amount": self.amount,
+            "balance": self._balance,
+            "due_date": self.due_date,
+        }
+    def __str__(self):
+        return (f"Loan {self.id}: {self.lender.name} -> {self.borrower.name}, "
+                f"KSh {self.amount}, balance {self._balance}")
