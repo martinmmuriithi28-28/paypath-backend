@@ -15,3 +15,10 @@ class Lender(Person):
         for loan in self.loans:
             total += loan.balance
         return total
+    
+    def get_borrowers(self):
+        borrowers = []
+        for loan in self.loans:
+            if loan.borrower not in borrowers:
+                borrowers.append(loan.borrower)
+        return borrowers
