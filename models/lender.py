@@ -22,3 +22,6 @@ class Lender(Person):
             if loan.borrower not in borrowers:
                 borrowers.append(loan.borrower)
         return borrowers
+    
+    def __str__(self):
+        return f"{super().__str__()} - {len(self.loans)} loan(s) given"
