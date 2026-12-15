@@ -13,3 +13,11 @@ class Loan:
         self.payments = []
         borrower.add_loan(self)
         lender.add_loan(self)
+
+    @property
+
+    def balance(self):
+        return self._balance
+
+    def is_paid(self):
+        return self._balance == 0
