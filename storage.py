@@ -5,6 +5,7 @@ from models.lender import Lender
 from models.loan import Loan
 from models.payment import Payment
 from tracker import Tracker
+from logger import log_error
 
 DB_FILE = "db.json"
 
@@ -34,6 +35,7 @@ def load(filename=DB_FILE):
     except FileNotFoundError:
         return tracker
     except json.JSONDecodeError:
+        log_error(f"{filename} is damaged and could not be read.")
         return tracker
     
     _load_people(tracker, data)

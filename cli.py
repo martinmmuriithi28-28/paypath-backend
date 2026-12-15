@@ -1,3 +1,5 @@
+from validators import is_valid_phone, is_valid_date
+
 MENU = """
 ===== PayPath =====
 1. Add borrower
@@ -33,8 +35,24 @@ def ask_number(prompt):
         except ValueError:
             print("Please type a whole number, like 5000.")
 
+
+def ask_phone(prompt):
+    while True:
+        phone = ask_text(prompt)
+        if is_valid_phone(phone):
+            return phone
+        print("Invalid phone number. Try again.")
+
+
+def ask_date(prompt):
+    while True:
+        date = ask_text(prompt)
+        if is_valid_date(date):
+            return date
+        print("Invalid date. Try again.")
+
+
 def show_list(title, items):
-   
     print("---", title, "---")
     if len(items) == 0:
         print("Nothing here yet.")
@@ -44,7 +62,7 @@ def show_list(title, items):
 
 def add_borrower_screen(tracker):
     name = ask_text("Borrower name: ")
-    phone = ask_text("Phone number: ")
+    phone = ask_phone("Phone number: ")
     try:
         tracker.add_borrower(name, phone)
         print("Borrower added.")
@@ -54,7 +72,7 @@ def add_borrower_screen(tracker):
 
 def add_lender_screen(tracker):
     name = ask_text("Lender name: ")
-    phone = ask_text("Phone number: ")
+    phone = ask_phone("Phone number: ")
     try:
         tracker.add_lender(name, phone)
         print("Lender added.")
@@ -68,7 +86,7 @@ def add_loan_screen(tracker):
     borrower_id = ask_number("Borrower id: ")
     lender_id = ask_number("Lender id: ")
     amount = ask_number("Loan amount (KSh): ")
-    due_date = ask_text("Due date (YYYY-MM-DD): ")
+    due_date = ask_date("Due date (YYYY-MM-DD): ")
     try:
         tracker.add_loan(borrower_id, lender_id, amount, due_date)
         print("Loan added.")
@@ -80,15 +98,15 @@ def record_payment_screen(tracker):
     show_list("Loans", tracker.loans)
     loan_id = ask_number("Loan id: ")
     amount = ask_number("Payment amount (KSh): ")
-    date = ask_text("Payment date (YYYY-MM-DD): ")
+    date = ask_date("Payment date (YYYY-MM-DD): ")
     try:
         tracker.record_payment(loan_id, amount, date)
         print("Payment recorded.")
     except ValueError as error:
         print("Error:", error)
 
+
 def view_borrowers_screen(tracker):
-    
     show_list("Borrowers", tracker.borrowers)
 
 
@@ -103,7 +121,7 @@ def view_loans_screen(tracker):
 def update_due_date_screen(tracker):
     show_list("Loans", tracker.loans)
     loan_id = ask_number("Loan id to update: ")
-    new_date = ask_text("New due date (YYYY-MM-DD): ")
+    new_date = ask_date("New due date (YYYY-MM-DD): ")
     try:
         tracker.update_due_date(loan_id, new_date)
         print("Due date updated.")
@@ -123,6 +141,7 @@ def delete_loan_screen(tracker):
         print("Loan deleted.")
     except ValueError as error:
         print("Error:", error)
+
 
 def run_menu(tracker, save):
     actions = {
@@ -144,7 +163,7 @@ def run_menu(tracker, save):
             print("Saved. Goodbye!")
             break
         if choice in actions:
-            actions[choice](tracker) 
+            actions[choice](tracker)  
             save(tracker)             
         else:
             print("Invalid option. Choose a number from the menu.")
