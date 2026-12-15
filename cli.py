@@ -41,7 +41,7 @@ def ask_phone(prompt):
         phone = ask_text(prompt)
         if is_valid_phone(phone):
             return phone
-        print("Use a Kenyan number like 0712345678.")
+        print("Invalid phone number. Try again.")
 
 
 def ask_date(prompt):
@@ -49,7 +49,7 @@ def ask_date(prompt):
         date = ask_text(prompt)
         if is_valid_date(date):
             return date
-        print("Use the format YYYY-MM-DD, like 2026-12-30.")
+    print("Invalid date. Try again.")
 
 
 def show_list(title, items):
