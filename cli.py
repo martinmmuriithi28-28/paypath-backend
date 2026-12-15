@@ -49,7 +49,7 @@ def ask_date(prompt):
         date = ask_text(prompt)
         if is_valid_date(date):
             return date
-    print("Invalid date. Try again.")
+        print("Invalid date. Try again.")
 
 
 def show_list(title, items):
