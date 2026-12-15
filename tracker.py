@@ -48,3 +48,21 @@ class Tracker:
         self.loans.append(loan)
         return loan
     
+    def record_payment(self, loan_id, amount, date):
+        loan = self.find_loan(loan_id)
+        payment = loan.make_payment(self._next_id(self.payments), amount, date)
+        self.payments.append(payment)
+        return payment
+    
+    def update_due_date(self, loan_id, new_date):
+        loan = self.find_loan(loan_id)
+        loan.due_date = new_date
+
+    def delete_loan(self, loan_id):
+        loan = self.find_loan(loan_id)
+        self.loans.remove(loan)
+        loan.borrower.loans.remove(loan)
+        loan.lender.loans.remove(loan)
+        for payment in loan.payments:
+            self.payments.remove(payment)
+    
