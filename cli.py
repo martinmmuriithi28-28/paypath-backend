@@ -123,4 +123,28 @@ def delete_loan_screen(tracker):
         print("Loan deleted.")
     except ValueError as error:
         print("Error:", error)
-        
+
+def run_menu(tracker, save):
+    actions = {
+        "1": add_borrower_screen,
+        "2": add_lender_screen,
+        "3": add_loan_screen,
+        "4": record_payment_screen,
+        "5": view_borrowers_screen,
+        "6": view_lenders_screen,
+        "7": view_loans_screen,
+        "8": update_due_date_screen,
+        "9": delete_loan_screen,
+    }
+    while True:
+        show_menu()
+        choice = input("Choose an option: ").strip()
+        if choice == "0":
+            save(tracker)
+            print("Saved. Goodbye!")
+            break
+        if choice in actions:
+            actions[choice](tracker) 
+            save(tracker)             
+        else:
+            print("Invalid option. Choose a number from the menu.")
