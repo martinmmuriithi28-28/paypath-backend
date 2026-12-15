@@ -86,3 +86,41 @@ def record_payment_screen(tracker):
         print("Payment recorded.")
     except ValueError as error:
         print("Error:", error)
+
+def view_borrowers_screen(tracker):
+    
+    show_list("Borrowers", tracker.borrowers)
+
+
+def view_lenders_screen(tracker):
+    show_list("Lenders", tracker.lenders)
+
+
+def view_loans_screen(tracker):
+    show_list("Loans", tracker.loans)
+
+
+def update_due_date_screen(tracker):
+    show_list("Loans", tracker.loans)
+    loan_id = ask_number("Loan id to update: ")
+    new_date = ask_text("New due date (YYYY-MM-DD): ")
+    try:
+        tracker.update_due_date(loan_id, new_date)
+        print("Due date updated.")
+    except ValueError as error:
+        print("Error:", error)
+
+
+def delete_loan_screen(tracker):
+    show_list("Loans", tracker.loans)
+    loan_id = ask_number("Loan id to delete: ")
+    answer = ask_text("Type yes to confirm: ").lower()
+    if answer != "yes":
+        print("Cancelled.")
+        return
+    try:
+        tracker.delete_loan(loan_id)
+        print("Loan deleted.")
+    except ValueError as error:
+        print("Error:", error)
+        
