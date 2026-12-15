@@ -41,3 +41,10 @@ class Tracker:
     def find_loan(self, loan_id):
         return self._find(self.loans, loan_id, "loan")
     
+    def add_loan(self, borrower_id, lender_id, amount, due_date):
+        borrower = self.find_borrower(borrower_id)
+        lender = self.find_lender(lender_id)
+        loan = Loan(self._next_id(self.loans), borrower, lender, amount, due_date)
+        self.loans.append(loan)
+        return loan
+    
