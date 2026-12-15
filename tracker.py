@@ -26,3 +26,18 @@ class Tracker:
         self.lenders.append(lender)
         return lender
     
+    def _find(self, items, item_id, label):
+        for item in items:
+            if item.id == item_id:
+                return item
+        raise ValueError(f"No {label} with id {item_id}.")
+
+    def find_borrower(self, borrower_id):
+        return self._find(self.borrowers, borrower_id, "borrower")
+
+    def find_lender(self, lender_id):
+        return self._find(self.lenders, lender_id, "lender")
+
+    def find_loan(self, loan_id):
+        return self._find(self.loans, loan_id, "loan")
+    
