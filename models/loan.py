@@ -21,3 +21,13 @@ class Loan:
 
     def is_paid(self):
         return self._balance == 0
+
+    def make_payment(self, payment_id, amount, date):
+        if amount <= 0:
+            raise ValueError("Payment must be more than 0.")
+        if amount > self._balance:
+            raise ValueError(f"Payment is more than the balance of {self._balance}.")
+        payment = Payment(payment_id, self, amount, date)
+        self.payments.append(payment)
+        self._balance -= amount
+        return payment
