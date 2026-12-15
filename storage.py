@@ -35,6 +35,7 @@ def load(filename=DB_FILE):
     except FileNotFoundError:
         return tracker
     except json.JSONDecodeError:
+        log_error(f"{filename} is damaged and could not be read.")
         return tracker
     
     _load_people(tracker, data)
